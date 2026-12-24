@@ -23,7 +23,7 @@ const group=(a,fn)=>a.reduce((m,r)=>{const k=fn(r);(m[k]=m[k]||[]).push(r);retur
 const avg=a=>{const v=a.map(r=>parseFloat(r.Rating)).filter(n=>!isNaN(n));return v.length?v.reduce((x,y)=>x+y)/v.length:null};
 const fm=n=>n==null?'–':n.toFixed(2).replace('.',',');
 const rank=(a,fn)=>Object.entries(group(a,fn)).sort((x,y)=>y[1].length-x[1].length);
-const top=(a,k)=>a.length?rank(a,r=>r[k])[0][0]:'–';
+const fav=(a,k)=>a.length?rank(a,r=>r[k])[0][0]:'–';
 const date=r=>Date.UTC(r['Año'],r.Mes-1,r['Día']);
 const pct=(a,fn)=>a.length?Math.round(100*a.filter(fn).length/a.length)+'%':'–';
 const meat=r=>r.Tipo==='Vegana'?0:({Simple:1,Doble:2,Triple:3}[r.Cantidad_carne]||0);
@@ -66,7 +66,7 @@ function render(){
  ${kpi('Récord personal en un día 🏆',b.length,bk.split('|')[0]+' · '+bd)}
  ${kpi('Mayor sequía 🌵',days.length>1?gap+' días':'–','sin registrar hamburguesas')}
  </div>
- <h2>Perfil de cada comensal</h2><div class="g">${people.map(([n,x])=>`<div class="c k"><h2>${esc(n)}</h2><b>${x.length} 🍔</b><small>⭐ ${fm(avg(x))}<br>📍 ${esc(top(x,'Local'))}<br>😋 ${esc(top(x,'Tipo'))}<br>🥩 ${pct(x,r=>r.Cantidad_carne!=='Simple')} doble o más</small></div>`).join('')}</div>
+ <h2>Perfil de cada comensal</h2><div class="g">${people.map(([n,x])=>`<div class="c k"><h2>${esc(n)}</h2><b>${x.length} 🍔</b><small>⭐ ${fm(avg(x))}<br>📍 ${esc(fav(x,'Local'))}<br>😋 ${esc(fav(x,'Tipo'))}<br>🥩 ${pct(x,r=>r.Cantidad_carne!=='Simple')} doble o más</small></div>`).join('')}</div>
  <div class="g w">
  ${bars('🧑‍⚖️ Del más generoso al más exigente',judges.map(([n,v])=>[n,v,fm(v)]))}
  ${bars('🤝 Almas gemelas del paladar (diferencia de nota)',duo.map(([n,v,c])=>[n,Math.max(0,5-v),fm(v)+' en '+c]))}
